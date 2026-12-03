@@ -41,6 +41,8 @@ const config = {
   ],
 
   plugins: [
+    // Builds /llms.txt and /docs-index.json, a map of every page for software agents.
+    './plugins/llms-index.js',
     [
       '@docusaurus/plugin-google-gtag',
       {

@@ -12,24 +12,26 @@ Need help? Join our [💬 UNTP community chat](https://chat.pyx.io/#narrow/strea
 
 ## Welcome to Pyx Developer Documentation
 
-The Pyx Developer section provides hands-on guidance for implementing and working with **UN Transparency Protocol (UNTP)** technologies. Whether you're building supply chain transparency solutions or exploring verifiable credential systems, these docs will get you up and running quickly.
+The Pyx Developer section provides hands-on guidance for implementing and working with **UN Transparency Protocol (UNTP)** technologies. Whether you're building supply chain transparency solutions or exploring verifiable credential systems, these guides take you from an empty machine to a verified Digital Product Passport.
 
 ### What You'll Find Here
 
-**🚀 Quick Start Guides**
-- Launch a local UNTP Reference Implementation on your machine
-- Issue your first Digital Product Passport (DPP) 
-- Verify UNTP-compliant credentials
+These pages are in this section. Work through them in order:
 
-**🔧 Technical Implementation**
-- Identity Resolver Service (IDR) setup and usage
-- Verifiable Credential Service (VCkit) integration
-- Digital Facility Records and Traceability Events
+| Page | What you'll do |
+|---|---|
+| [How to Launch a Local UNTP Reference Implementation](./launch-ri.md) | Run the UNTP reference implementation on your own computer with Docker. |
+| [Create and Verify a Digital Product Passport](./create-verify-dpp.md) | Issue a Digital Product Passport (DPP), check it in the UNTP Playground, and link it to its product identifier. |
+| [Pyx Identity Resolver](./idresolver.md) | Learn what an identity resolver does, then register and resolve a product identifier yourself. |
 
-**🎯 Practical Examples**
-- Step-by-step tutorials with screenshots
-- Real-world credential creation and verification workflows
-- Testing with the UNTP validation playground
+The Trust Architecture section shows how to model credentials before you build them: [UNTP Credential Mapping](../Trust_Architecture/TA-stage2-datamapping.md) covers the DPP, the Digital Conformity Credential (DCC) and the Digital Facility Record (DFR).
+
+### Not Covered Yet
+
+There are no developer guides yet for these. Ask in the [UNTP community chat](https://chat.pyx.io/#narrow/stream/25-Community---UNTP-Topics) if you need them:
+
+- Integrating with the Verifiable Credential Service (VCkit) directly
+- Issuing Digital Facility Records and Digital Traceability Events
 
 ### Who This Is For
 
@@ -40,7 +42,7 @@ The Pyx Developer section provides hands-on guidance for implementing and workin
 
 ### Get Started
 
-Ready to dive in? Start with [**How to Launch a Local UNTP Reference Implementation**](./launch-ri.md) to set up your development environment, then move on to [**Create and Verify a Digital Product Passport**](./create-verify-dpp.md) to see the full workflow in action.
+Start with [**How to Launch a Local UNTP Reference Implementation**](./launch-ri.md) to set up your development environment, then follow [**Create and Verify a Digital Product Passport**](./create-verify-dpp.md) to see the full workflow. To go further with product identifiers, try the steps in [**Pyx Identity Resolver**](./idresolver.md).
 
 ---
 

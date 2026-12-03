@@ -1,0 +1,49 @@
+name: Weekly KB drift report
+
+# Once a week, compares the versions KB pages say they were written or tested
+# for with the latest UNTP, tests-untp and Identity Resolver releases. If
+# anything is behind, it opens (or updates) one issue listing the pages.
+on:
+  schedule:
+    - cron: '0 22 * * 0' # Mondays 09:00 Sydney (AEDT)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check versions
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          node scripts/check-drift.mjs > report.md
+          echo "drift=$?" >> "$GITHUB_OUTPUT"
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open or update the drift issue
+        if: steps.check.outputs.drift == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          title="KB drift report: pages behind upstream"
+          body="$(cat report.md)
+
+          _Updated by the weekly drift report on $(date -u +%Y-%m-%d). Close this issue once the pages are updated or the labels are confirmed._"
+          number=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi

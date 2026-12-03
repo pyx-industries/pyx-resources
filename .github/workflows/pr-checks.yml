@@ -33,8 +33,9 @@ jobs:
   external-links:
     name: Check external links (report only)
     runs-on: ubuntu-latest
-    # External sites go down or block bots, so this job reports problems
-    # without failing the PR.
+    # External sites go down or block bots (several UN sites answer 403 to
+    # scripts, so 403 is accepted), so this job reports problems without
+    # failing the PR.
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
@@ -45,7 +46,8 @@ jobs:
           args: >-
             --no-progress
             --max-retries 2
-            --accept 200,204,206,429
+            --accept 200,204,206,403,429
+            --root-dir "${{ github.workspace }}/static"
             --exclude '^https://www\.iso\.org/'
             --exclude '^http://localhost'
             --exclude '^http://127\.0\.0\.1'

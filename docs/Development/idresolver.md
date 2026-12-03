@@ -1,5 +1,7 @@
 ---
 sidebar_position: 4
+tested_with: "Identity Resolver 4.0.1"
+last_verified: 2026-12-03
 ---
 
 # Pyx Identity Resolver
@@ -24,7 +26,7 @@ An identity resolver is not a registry or primary data store. It acts as a routi
 
 UNTP treats an Identity Resolver as a core component of its trust architecture. In a UNTP-aligned architecture, the resolver sits between identifiers (labels, DIDs, digital links) and the authoritative data sources that issue or store verifiable information.
 
-It enables the [discover → resolve → verify workflow](https://untp.unece.org/docs/specification/IdentityResolver/) by returning verifiable data about the product, component, or facility associated with a given identifier.
+It enables the [discover → resolve → verify workflow](https://untp.unece.org/docs/0.7.0/specification/IdentityResolver/) by returning verifiable data about the product, component, or facility associated with a given identifier.
 
 UNTP-aligned resolvers must support both:
 

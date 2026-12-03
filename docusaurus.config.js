@@ -26,6 +26,11 @@ const config = {
   onBrokenMarkdownLinks: 'warn', // TODO: migrate to markdown.hooks.onBrokenMarkdownLinks when upgrading to Docusaurus 3.9+
   onBrokenAnchors: 'warn',
 
+  // Latest released UNTP version. Pages whose untp_version differs show a note.
+  customFields: {
+    untpLatest: '0.7.0',
+  },
+
   i18n: {
     defaultLocale: 'en',
     locales: ['en'],
@@ -58,6 +63,7 @@ const config = {
         docs: {
           sidebarPath: './sidebars.js',
           editUrl: 'https://github.com/pyx-industries/pyx-resources/edit/main/',
+          showLastUpdateTime: true,
         },
         blog: false,
         theme: {

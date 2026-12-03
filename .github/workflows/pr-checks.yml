@@ -1,0 +1,55 @@
+name: PR checks
+
+# Runs on every pull request to main. Nothing here deploys: the deploy
+# workflow (deploy.yml) still runs only after a merge.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build the site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history, so "Last updated" dates are real
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      # onBrokenLinks: 'throw' in docusaurus.config.js makes this fail on
+      # any broken link between KB pages.
+      - name: Build
+        run: npm run build
+
+  external-links:
+    name: Check external links (report only)
+    runs-on: ubuntu-latest
+    # External sites go down or block bots (several UN sites answer 403 to
+    # scripts, so 403 is accepted), so this job reports problems without
+    # failing the PR.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check links in docs
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --max-retries 2
+            --accept 200,204,206,403,429
+            --root-dir "${{ github.workspace }}/static"
+            --exclude '^https://www\.iso\.org/'
+            --exclude '^http://localhost'
+            --exclude '^http://127\.0\.0\.1'
+            'docs/**/*.md' 'docs/**/*.mdx'
+          fail: true

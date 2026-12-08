@@ -27,7 +27,7 @@ The **UNTP schemas** define standardized data structures for global interoperabi
 
 ### Useful Links:
 
-- [UNTP Core Domain](https://jargon.sh/user/unece/untp-core/v/0.5.0/artefacts/readme/render#untp-core-domain)
+- [UNTP Core Vocabulary](https://untp.unece.org/docs/0.7.0/specification/CoreVocabulary)
 - [UNTP Architecture Overview](https://untp.unece.org/docs/0.7.0/specification/Architecture)
 - [Verifiable Credentials Specification](https://untp.unece.org/docs/0.7.0/specification/VerifiableCredentials)
 
@@ -41,32 +41,89 @@ The **Digital Product Passport (DPP)** is an example of a Verifiable Credential.
 
 This is the "big envelope" that represents the DPP. It contains:
 
-- `@context`: Defines the schema's context.
+- `@context`: Tells software which vocabularies the field names come from.
+- `type`: Says that this is a Digital Product Passport.
 - `id`: A unique identifier for the DPP.
 - `issuer`: The entity issuing the DPP.
 - `validFrom`: The start date of the credential's validity.
 - `validUntil`: The end date of the credential's validity.
-- `product`: A nested object (another envelope).
+- `credentialSubject`: What the passport is about. Here it is the product, a nested object (another envelope).
 
 Example:
 
 ```json
 {
-  "@context": ["https://schema.org/", "https://www.unece.org/untp-core"],
-  "id": "dpp-12345",
-  "issuer": "Company XYZ",
-  "validFrom": "2024-01-01",
-  "validUntil": "2025-01-01",
-  "product": {
-    "gtin": "1234567890123",
-    "conformityClaim": [
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://vocabulary.uncefact.org/untp/0.7.0/context/"
+  ],
+  "type": ["DigitalProductPassport", "VerifiableCredential"],
+  "id": "https://example.com/credentials/dpp/dpp-12345",
+  "issuer": {
+    "type": ["CredentialIssuer"],
+    "id": "did:web:example.com",
+    "name": "Company XYZ"
+  },
+  "validFrom": "2026-01-01T00:00:00Z",
+  "validUntil": "2027-01-01T00:00:00Z",
+  "name": "Digital Product Passport for Copper Cathode",
+  "credentialSubject": {
+    "type": ["Product"],
+    "id": "https://id.gs1.org/01/09359502000034",
+    "name": "Copper Cathode",
+    "idScheme": {
+      "type": ["IdentifierScheme"],
+      "id": "https://id.gs1.org/01/",
+      "name": "Global Trade Item Number (GTIN)"
+    },
+    "idGranularity": "model",
+    "productCategory": [
       {
-        "type": "Environmental",
-        "description": "Certified biodegradable"
-      },
+        "code": "0000",
+        "name": "Example Category",
+        "schemeId": "https://example.com/scheme/category",
+        "schemeName": "Example Category Scheme"
+      }
+    ],
+    "producedAtFacility": {
+      "type": ["Facility"],
+      "id": "https://example.com/facility/0001",
+      "name": "Copper Mine A"
+    },
+    "countryOfProduction": {
+      "countryCode": "AU",
+      "countryName": "Australia"
+    },
+    "performanceClaim": [
       {
-        "type": "Safety",
-        "description": "Meets international safety standards"
+        "type": ["Claim"],
+        "id": "https://example.com/claim/0001",
+        "name": "Certified 99.9% recyclable",
+        "description": "Certified 99.9% recyclable",
+        "claimDate": "2026-01-01",
+        "referenceCriteria": [
+          {
+            "type": ["Criterion"],
+            "id": "https://example.com/criterion/0001",
+            "name": "Recyclability"
+          }
+        ],
+        "claimedPerformance": [
+          {
+            "score": {
+              "code": "PASS",
+              "rank": 1,
+              "definition": "Certified 99.9% recyclable"
+            }
+          }
+        ],
+        "conformityTopic": [
+          {
+            "type": ["ConformityTopic"],
+            "id": "https://vocabulary.uncefact.org/conformity-topic/resource-circularity",
+            "name": "Resource Circularity"
+          }
+        ]
       }
     ]
   }
@@ -77,19 +134,21 @@ Example:
 
 The product object contains more envelopes and documents, such as:
 
-- `batch_number`: A document representing the product’s production details.
-- `conformityClaim`: A list (array) of envelope, containing similar documents defined by the object:claim about the product’s conformity.
+- `batchNumber`: A document representing the product’s production details.
+- `performanceClaim`: A list (array) of envelopes, each a `Claim` about the product’s performance.
 
-Example of conformityClaim:
+Example of `performanceClaim` (from the product part of the passport, shortened: a complete claim has more fields, see the example above):
 
 ```json
-"conformityClaim": [
+"performanceClaim": [
   {
-    "type": "Environmental",
-    "description": "Certified biodegradable"
+    "type": ["Claim"],
+    "name": "Certified 99.9% recyclable",
+    "description": "Certified 99.9% recyclable"
   },
   {
-    "type": "Safety",
+    "type": ["Claim"],
+    "name": "Meets international safety standards",
     "description": "Meets international safety standards"
   }
 ]
@@ -101,25 +160,35 @@ Example of conformityClaim:
 
 - **Objects**: Represented by curly braces `{}`. These are like envelopes containing data.
 
+Two top-level fields:
+
 ```json
 {
-  "id": "12345",
-  "issuer": "Company XYZ"
+  "id": "https://example.com/credentials/dpp/dpp-12345",
+  "issuer": {
+    "type": ["CredentialIssuer"],
+    "id": "did:web:example.com",
+    "name": "Company XYZ"
+  }
 }
 ```
 
 - **Key-Value Pairs**: Inside an object, data is stored as `key: value` pairs.
 
+The `id` field at the top level:
+
 ```json
-"id": "12345"
+"id": "https://example.com/credentials/dpp/dpp-12345"
 ```
 
 - **Arrays**: Represented by square brackets `[]`. These hold multiple values or objects.
 
+The `performanceClaim` array from the product part of the passport:
+
 ```json
-"conformityClaim": [
-  {"type": "Environmental"},
-  {"type": "Safety"}
+"performanceClaim": [
+  {"name": "Certified 99.9% recyclable"},
+  {"name": "Meets international safety standards"}
 ]
 ```
 
@@ -139,13 +208,13 @@ Here are some practical tips to help you navigate and work with JSON and UNTP sc
 
 ### 3. **Understand Arrays (**`[]`**)**
 
-- If you see a definition like `conformityClaim: Claim[]`, it indicates that the `conformityClaim` field can hold multiple `Claim` objects.  
-  **Example:**
+- If you see a definition like `performanceClaim: Claim[]`, it indicates that the `performanceClaim` field can hold multiple `Claim` objects.  
+  **Example (from the product part of the passport):**
 
 ```json
-"conformityClaim": [
-    {"type": "Environmental"},
-    {"type": "Safety"}
+"performanceClaim": [
+    {"name": "Certified 99.9% recyclable"},
+    {"name": "Meets international safety standards"}
 ]
 ```
 
@@ -154,7 +223,7 @@ Here are some practical tips to help you navigate and work with JSON and UNTP sc
 ### 4. **Refer to Schema Documentation**
 
 - Always consult the official UNTP schema documentation for definitions and examples: 
-  - [UNTP Core Schema](https://jargon.sh/user/unece/untp-core/v/0.5.0/artefacts/readme/render#untp-core-domain)
+  - [UNTP Core Vocabulary](https://untp.unece.org/docs/0.7.0/specification/CoreVocabulary)
   - [Verifiable Credentials Specification](https://untp.unece.org/docs/0.7.0/specification/VerifiableCredentials)
 
 ### 6. **Break Down Complex Structures**
@@ -177,7 +246,7 @@ A **Digital Product Passport** is a structured, verifiable credential containing
 ### Useful Links:
 
 - [Digital Product Passport Overview](https://untp.unece.org/docs/0.7.0/specification/DigitalProductPassport)
-- [UNTP DPP Schema](https://jargon.sh/user/unece/DigitalProductPassport/v/0.5.0/artefacts/readme/render)
+- [UNTP DPP Schema](https://untp.unece.org/docs/0.7.0/specification/DigitalProductPassport)
 
 ---
 
@@ -186,9 +255,9 @@ A **Digital Product Passport** is a structured, verifiable credential containing
 ### Step 1: Understand the DPP Schema
 
 - Familiarize yourself with the **DigitalProductPassport** object, which forms the top-level structure of the DPP.
-- Review its nested components, such as `@context`, `id`, `issuer`, `validFrom`, `validUntil`, and `product`.
+- Review its nested components, such as `@context`, `id`, `issuer`, `validFrom`, `validUntil`, and `credentialSubject`.
 
-Refer to the [UNTP DPP Schema](https://jargon.sh/user/unece/DigitalProductPassport/v/0.5.0/artefacts/readme/render) for detailed information.
+Refer to the [UNTP DPP Schema](https://untp.unece.org/docs/0.7.0/specification/DigitalProductPassport) for detailed information.
 
 ### Step 2: Identify Product Characteristics
 
@@ -202,26 +271,76 @@ Refer to the [UNTP DPP Schema](https://jargon.sh/user/unece/DigitalProductPasspo
 Some guidance on what data is considered to be characteristics.
 Characteristics is data which defines the product and typically describes the product. For example, the weight and dimensions. Details such as the purity of a product can be argues to be a claim.
 
-Use the [UNTP DPP Schema](https://jargon.sh/user/unece/DigitalProductPassport/v/0.5.0/artefacts/readme/render) as a reference to decide what to include.
+Use the [UNTP DPP Schema](https://untp.unece.org/docs/0.7.0/specification/DigitalProductPassport) as a reference to decide what to include.
 
 ### Step 3: Identify Conformity Claims and Evidence
 
 - Specify any claims about your product's conformity, such as environmental standards, safety certifications, or ethical sourcing. <br /> The goal here is to provide information that your customers value. For example, customers of copper cathodes from smelters want to know about the copper composition of a product.
 - If possible, collect evidence to support these claims (e.g., certificates, reports). <br /> It is not compulsory it include evidance for your claim, however, the idea is that providing supporting evidence increases trust in your product. Evidence attesting to what a copper composition claim could simply be a lab report.
 
-**Example Conformity Claims for Copper Cathodes:**
+**Example Performance Claims for Copper Cathodes (from the product part of the passport):**
 
 ```json
-"conformityClaim": [
+"performanceClaim": [
   {
-    "type": "Environmental",
+    "type": ["Claim"],
+    "id": "https://example.com/claim/0001",
+    "name": "Certified 99.9% recyclable",
     "description": "Certified 99.9% recyclable",
-    "evidence": "Certificate of Recyclability #12345"
+    "claimDate": "2026-01-01",
+    "referenceCriteria": [
+      {
+        "type": ["Criterion"],
+        "id": "https://example.com/criterion/0001",
+        "name": "Recyclability"
+      }
+    ],
+    "claimedPerformance": [
+      {"score": {"code": "PASS"}}
+    ],
+    "conformityTopic": [
+      {
+        "type": ["ConformityTopic"],
+        "id": "https://vocabulary.uncefact.org/conformity-topic/resource-circularity",
+        "name": "Resource Circularity"
+      }
+    ],
+    "evidence": [
+      {
+        "linkURL": "https://example.com/evidence/recyclability-12345",
+        "linkName": "Certificate of Recyclability #12345"
+      }
+    ]
   },
   {
-    "type": "Ethical Sourcing",
+    "type": ["Claim"],
+    "id": "https://example.com/claim/0002",
+    "name": "Sourced under fair labor practices",
     "description": "Sourced under fair labor practices",
-    "evidence": "Fair Trade Certification #67890"
+    "claimDate": "2026-01-01",
+    "referenceCriteria": [
+      {
+        "type": ["Criterion"],
+        "id": "https://example.com/criterion/0002",
+        "name": "Fair labor practices"
+      }
+    ],
+    "claimedPerformance": [
+      {"score": {"code": "PASS"}}
+    ],
+    "conformityTopic": [
+      {
+        "type": ["ConformityTopic"],
+        "id": "https://vocabulary.uncefact.org/conformity-topic/forced-labor-elimination",
+        "name": "Forced Labor Elimination"
+      }
+    ],
+    "evidence": [
+      {
+        "linkURL": "https://example.com/evidence/fair-trade-67890",
+        "linkName": "Fair Trade Certification #67890"
+      }
+    ]
   }
 ]
 ```
@@ -260,7 +379,7 @@ A **Digital Conformity Credential** provides structured and verifiable informati
 ### Useful Links:
 
 - [Conformity Credential Overview](https://untp.unece.org/docs/0.7.0/specification/ConformityCredential)
-- [UNTP DCC Schema](https://jargon.sh/user/unece/ConformityCredential/v/0.5.0/artefacts/readme/render)
+- [UNTP DCC Schema](https://untp.unece.org/docs/0.7.0/specification/ConformityCredential)
 
 ---
 
@@ -270,10 +389,10 @@ A **Digital Conformity Credential** provides structured and verifiable informati
 
 - Begin by reviewing the official [UNTP Implementation Guidance](https://untp.unece.org/docs/0.7.0/specification/ConformityCredential) for DCCs.
 - Familiarize yourself with the schema structure, key components, and best practices.
-- Review the **ConformityCredential** object to understand its structure.
-- Explore fields such as `@context`, `id`, `issuer`, `issuedDate`, `conformityScope`, and `evidence`.
+- Review the **DigitalConformityCredential** object to understand its structure.
+- Explore fields such as `@context`, `id`, `issuer`, `validFrom`, `validUntil`, and `credentialSubject`.
 
-Refer to the [UNTP DCC Schema](https://jargon.sh/user/unece/ConformityCredential/v/0.5.0/artefacts/readme/render) for details.
+Refer to the [UNTP DCC Schema](https://untp.unece.org/docs/0.7.0/specification/ConformityCredential) for details.
 
 ### Step 2: Define Your DCC's Scope
 
@@ -294,9 +413,9 @@ Identify the key details your DCC should convey, including:
 
 Sketch the structure of your DCC, including all necessary fields and their relationships. Start with:
 
-- **Root Object**: ConformityCredential.
-- **Key Attributes**: Issuer, issue date, conformity scope.
-- **Nested Evidence Object**: Attach any supporting documents or certificates.
+- **Root Object**: DigitalConformityCredential.
+- **Key Attributes**: Issuer, validity dates, conformity assessment.
+- **Nested Evidence**: Attach any supporting documents or certificates inside each conformity assessment.
 
 ### Step 4: Translate Your DCC into JSON
 
@@ -306,7 +425,7 @@ You can create the DCC using one of the [methods](#step-5-translate-your-dpp-int
 
 # Modelling your first DFR.
 
-A Digital Facility Record largely follows the same principles a Digital Product Passport, where you are making a set of claim about a Facility.
+A Digital Facility Record largely follows the same principles as a Digital Product Passport, where you are making a set of performance claims about a Facility.
 
 When you are creating your first DFR, it is recommended that you follow the same pathway identified in the above "Modeling your first DPP"
 

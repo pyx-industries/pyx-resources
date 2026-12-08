@@ -307,6 +307,7 @@ The [Identity Resolver](./idresolver.md) connects a product identifier, such as 
 |---|---|
 | `401` from the Reference Implementation | Your token has expired (they last 5 minutes). Repeat step 1. |
 | `400` when issuing, mentioning `credentialStatus` | Remove `credentialStatus` from your payload; the Reference Implementation adds it itself. |
+| `400` with `description should not be empty` or `title should not be empty` when linking a product | The Identity Resolver needs a `description` for the product and a `title` for each link. Add what's missing to `link.json` and repeat step 9. |
 | `404` with `Identifier not found` when looking up a product | Step 8 or 9 hasn't been done, or the GTIN or serial number doesn't match. |
 | `404` with `Cannot GET /api/1.0.0/...` | Older guides used `/api/1.0.0`. The current Identity Resolver uses `/api/v4`. |
 | Verify page shows `Failed to fetch credential: request timed out` | The Reference Implementation can't reach the storage service through your computer's published ports. Check that your firewall lets Docker containers reach the host. |

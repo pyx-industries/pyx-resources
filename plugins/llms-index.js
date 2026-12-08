@@ -2,7 +2,9 @@
 //   /llms.txt         - an llms.txt index (https://llmstxt.org) of every page
 //   /docs-index.json  - every page with its title, URL, section, description and
 //                       version details (untp_version, tested_with, last_verified)
-// No dependencies: it reads the docs/ folder and git history directly.
+// No dependencies: it reads the latest cut version and git history directly.
+// The latest cut version is the first entry in versions.json; docs/ is "Next"
+// and is deliberately not indexed here.
 const fs = require('fs');
 const path = require('path');
 const {execFileSync} = require('child_process');
@@ -33,8 +35,8 @@ function lastUpdated(siteDir, file) {
   }
 }
 
-function sectionLabel(siteDir, relDir) {
-  const cat = path.join(siteDir, 'docs', relDir, '_category_.json');
+function sectionLabel(docsDir, relDir) {
+  const cat = path.join(docsDir, relDir, '_category_.json');
   try {
     return JSON.parse(fs.readFileSync(cat, 'utf8')).label;
   } catch {
@@ -48,7 +50,8 @@ module.exports = function llmsIndex(context) {
     name: 'llms-index',
     async postBuild({outDir}) {
       const base = siteConfig.url.replace(/\/$/, '') + siteConfig.baseUrl.replace(/\/$/, '');
-      const docsDir = path.join(siteDir, 'docs');
+      const version = JSON.parse(fs.readFileSync(path.join(siteDir, 'versions.json'), 'utf8'))[0];
+      const docsDir = path.join(siteDir, 'versioned_docs', `version-${version}`);
       const pages = walk(docsDir).sort().map((file) => {
         const rel = path.relative(docsDir, file);
         const text = fs.readFileSync(file, 'utf8');
@@ -58,7 +61,8 @@ module.exports = function llmsIndex(context) {
         return {
           title: title.trim(),
           url: base + route,
-          section: sectionLabel(siteDir, path.dirname(rel) === '.' ? '' : path.dirname(rel)),
+          version,
+          section: sectionLabel(docsDir, path.dirname(rel) === '.' ? '' : path.dirname(rel)),
           description: fm.description || null,
           untp_version: fm.untp_version || null,
           tested_with: fm.tested_with || null,
@@ -70,7 +74,7 @@ module.exports = function llmsIndex(context) {
 
       fs.writeFileSync(
         path.join(outDir, 'docs-index.json'),
-        JSON.stringify({site: base, generated: new Date().toISOString(), pages}, null, 2),
+        JSON.stringify({site: base, generated: new Date().toISOString(), version, pages}, null, 2),
       );
 
       const bySection = {};

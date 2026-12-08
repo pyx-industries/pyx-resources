@@ -34,7 +34,7 @@ A credential containing key information about a facility's characteristics, cert
 ---
 
 #### Digital Identity Anchor (DIA)
-A credential that establishes the verifiable identity of an entity (person, business, or device) within a supply chain or value chain ecosystem. [Source](https://spec-untp-fbb45f.opensource.unicc.org/docs/specification/AnchorCredential)
+A credential that establishes the verifiable identity of an entity (person, business, or device) within a supply chain or value chain ecosystem. [Source](https://untp.unece.org/docs/0.7.0/specification/DigitalIdentityAnchor)
 
 ---
 
@@ -65,7 +65,7 @@ Make existing trust verifiable. A trust anchor — such as a national land, trad
 ---
 
 #### UNTP Extension
-An add-on or customisation of the United Nations Transparency Protocol (UNTP) that allows sectors, regulators, or organisations to define additional schemas, policies, or logic beyond the core UNTP specification. Extensions enable flexibility while maintaining interoperability with the base protocol. [Source](https://spec-untp-fbb45f.opensource.unicc.org/docs/extensions)
+An add-on or customisation of the United Nations Transparency Protocol (UNTP) that allows sectors, regulators, or organisations to define additional schemas, policies, or logic beyond the core UNTP specification. Extensions enable flexibility while maintaining interoperability with the base protocol. [Source](https://untp.unece.org/docs/0.7.0/tools-and-support/ExtensionsMethodology)
 
 ---
 

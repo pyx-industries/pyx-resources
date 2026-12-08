@@ -1,5 +1,7 @@
 ---
 sidebar_position: 2
+tested_with: "tests-untp 36df5a0, Identity Resolver 4.0.1"
+last_verified: 2026-12-02
 ---
 
 # How to Launch a Local UNTP Reference Implementation

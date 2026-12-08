@@ -85,7 +85,7 @@ module.exports = function llmsIndex(context) {
         `> ${siteConfig.tagline}. Pyx's guides to Trust Architecture and the UN Transparency Protocol (UNTP). ` +
           'The UNTP specification itself is at https://untp.unece.org/.',
         '',
-        'Each page states the UNTP version it was written for or the software it was tested with, where that applies. ' +
+        `These are the pages for version ${version}. Other versions are in the version menu on the site. ` +
           `Full details per page: ${base}/docs-index.json`,
         '',
       ];

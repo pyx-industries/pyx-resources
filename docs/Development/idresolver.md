@@ -1,5 +1,7 @@
 ---
 sidebar_position: 4
+tested_with: "Identity Resolver 4.0.1"
+last_verified: 2026-12-03
 ---
 
 # Pyx Identity Resolver

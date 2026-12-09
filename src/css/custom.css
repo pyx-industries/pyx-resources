@@ -79,6 +79,12 @@ a:hover {
   color: #efd765; /* Hover color */
 }
 
+/* The version menu opens on a light (or dark) panel, not on the black navbar, so it needs the normal text colour */
+.navbar__inner .dropdown__link,
+.navbar__inner .dropdown__link:hover {
+  color: var(--ifm-font-color-base);
+}
+
 /* Optional: Change the color of active links */
 .navbar__link--active {
   color: #d2bb2d; /* Active link color */

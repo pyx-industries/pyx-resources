@@ -41,6 +41,8 @@ const config = {
   ],
 
   plugins: [
+    // Builds /llms.txt and /docs-index.json, a map of every page for software agents.
+    './plugins/llms-index.js',
     [
       '@docusaurus/plugin-google-gtag',
       {
@@ -58,6 +60,23 @@ const config = {
         docs: {
           sidebarPath: './sidebars.js',
           editUrl: 'https://github.com/pyx-industries/pyx-resources/edit/main/',
+          lastVersion: '0.7',
+          versions: {
+            '0.6': {
+              label: '0.6 (legacy)',
+              path: '0.6',
+              banner: 'unmaintained',
+            },
+            '0.7': {
+              label: '0.7',
+              banner: 'none',
+            },
+            current: {
+              label: 'Next (1.0, work in progress)',
+              path: 'next',
+              banner: 'unreleased',
+            },
+          },
         },
         blog: false,
         theme: {
@@ -91,6 +110,10 @@ const config = {
           src: 'img/pyx-logo.svg',
         },
         items: [
+          {
+            type: 'docsVersionDropdown',
+            position: 'right',
+          },
           {
             type: 'docSidebar',
             sidebarId: 'tutorialSidebar',

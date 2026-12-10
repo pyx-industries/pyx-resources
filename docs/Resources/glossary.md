@@ -14,7 +14,7 @@ Supporting software components that enable the functioning of the reference impl
 ---
 
 #### Business Case
-The rationale for issuing and using digital credentials like DPPs, usually grounded in the value exchanged between buyers and suppliers. [Source: The Business Case for UNTP Implementation](https://spec-untp-fbb45f.opensource.unicc.org/docs/business-case)
+The rationale for issuing and using digital credentials like DPPs, usually grounded in the value exchanged between buyers and suppliers. [Source: The Business Case for UNTP Implementation](https://untp.unece.org/docs/0.7.0/business-case)
 
 ---
 
@@ -24,12 +24,12 @@ An online community space where Trust Architects and others involved in the tran
 ---
 
 #### Digital Conformity Credential
-A credential that validates a claim (e.g., about sustainability, compliance, or performance) through third-party verification. [Source](https://spec-untp-fbb45f.opensource.unicc.org/docs/specification/ConformityCredential)
+A credential that validates a claim (e.g., about sustainability, compliance, or performance) through third-party verification. [Source](https://untp.unece.org/docs/0.7.0/specification/ConformityCredential)
 
 ---
 
 #### Digital Facility Record (DFR)
-A credential containing key information about a facility's characteristics, certifications, and role in the supply chain. Provides verified information about a production or logistics facility, used to demonstrate compliance and traceability. [Source](https://spec-untp-fbb45f.opensource.unicc.org/docs/specification/DigitalFacilityRecord)
+A credential containing key information about a facility's characteristics, certifications, and role in the supply chain. Provides verified information about a production or logistics facility, used to demonstrate compliance and traceability. [Source](https://untp.unece.org/docs/0.7.0/specification/DigitalFacilityRecord)
 
 ---
 
@@ -39,18 +39,18 @@ A credential that establishes the verifiable identity of an entity (person, busi
 ---
 
 #### Digital Product Passport (DPP)
-A verifiable digital credential containing structured, schema-based information about a product's origin, attributes, composition, sustainability, and compliance history. Designed to support transparency, traceability, and market access. [Source](https://spec-untp-fbb45f.opensource.unicc.org/docs/specification/DigitalProductPassport)
+A verifiable digital credential containing structured, schema-based information about a product's origin, attributes, composition, sustainability, and compliance history. Designed to support transparency, traceability, and market access. [Source](https://untp.unece.org/docs/0.7.0/specification/DigitalProductPassport)
 
 ---
 
 #### Digital Traceability Events (DTE)
-Verifiable records of specific actions or changes in the lifecycle of a product or process—such as production, transport, transformation, or verification. Each event captures structured data (e.g. timestamp, location, actor, input/output) to support supply chain transparency and compliance. Defined under the UNTP specification. [Source](https://spec-untp-fbb45f.opensource.unicc.org/docs/specification/DigitalTraceabilityEvents)
+Verifiable records of specific actions or changes in the lifecycle of a product or process—such as production, transport, transformation, or verification. Each event captures structured data (e.g. timestamp, location, actor, input/output) to support supply chain transparency and compliance. Defined under the UNTP specification. [Source](https://untp.unece.org/docs/0.7.0/specification/DigitalTraceabilityEvents)
 
-- **Aggregation Event** — A type of DTE that represents the grouping (or ungrouping) of similar items into a collection or container. *Example: Stacking bales of cotton onto a pallet.* [Source](https://spec-untp-fbb45f.opensource.unicc.org/docs/specification/DigitalTraceabilityEvents/)
-- **Association Event** — A type of DTE that records the establishment of a relationship between otherwise independent items. *Example: Attaching new tyres to a car.* [Source](https://untp.unece.org/docs/specification/DigitalTraceabilityEvents)
-- **Object Event** — A type of DTE that represents an observation, action, or handling step affecting a specific product or batch. *Example: A safety inspection performed on a battery.* [Source](https://spec-untp-fbb45f.opensource.unicc.org/docs/specification/DigitalTraceabilityEvents/)
-- **Transaction Event** — A type of DTE that captures the transfer of ownership or custody of one or more products between parties. *Example: Sale or shipment of cotton cloth from one company to another.* [Source](https://spec-untp-fbb45f.opensource.unicc.org/docs/specification/DigitalTraceabilityEvents/)
-- **Transformation Event** — A type of DTE that describes a manufacturing or processing step in which one or more input items (materials, components) are consumed or assembled to produce one or more distinct outputs. *Example: Converting cotton thread into woven fabric.* [Source](https://spec-untp-fbb45f.opensource.unicc.org/docs/specification/DigitalTraceabilityEvents/)
+- **Make Event**: Records a manufacturing or processing step that uses input products to make new ones. *Example: Converting cotton thread into woven fabric.* [Source](https://untp.unece.org/docs/0.7.0/specification/DigitalTraceabilityEvents)
+- **Move Event**: Records products being shipped from one facility to another. *Example: Sending cotton cloth from the mill to a clothing factory.* [Source](https://untp.unece.org/docs/0.7.0/specification/DigitalTraceabilityEvents)
+- **Modify Event**: Records something done to an existing product without making a new one, such as testing or repair. *Example: A safety inspection performed on a battery.* [Source](https://untp.unece.org/docs/0.7.0/specification/DigitalTraceabilityEvents)
+
+UNTP 0.6 used Aggregation, Association, Object, Transaction and Transformation events instead. If your system already uses GS1 EPCIS 2.0, you can keep using its events through the EPCIS Profile in the same specification.
 
 ---
 
@@ -60,7 +60,7 @@ A type of identifier with its own rules, such as the Global Trade Item Number (G
 ---
 
 #### Identity Resolver
-A tool that takes a product, facility or organisational identifier (such as a barcode, QR code or DID) and returns the set of verifiable credentials or links associated with that identifier. It supports discoverability and traceability in a trust-architecture ecosystem. [Source](https://spec-untp-fbb45f.opensource.unicc.org/docs/specification/IdentityResolver)
+A tool that takes a product, facility or organisational identifier (such as a barcode, QR code or DID) and returns the set of verifiable credentials or links associated with that identifier. It supports discoverability and traceability in a trust-architecture ecosystem. [Source](https://untp.unece.org/docs/0.7.0/specification/IdentityResolver)
 
 ---
 
@@ -100,7 +100,7 @@ A GitHub-based open-source toolset that allows users to create, issue, and valid
 ---
 
 #### Verifiable Credential (VC)
-A digital credential that can be cryptographically verified to ensure authenticity, data integrity, and issuer validity. [Source](https://spec-untp-fbb45f.opensource.unicc.org/docs/specification/VerifiableCredentials)
+A digital credential that can be cryptographically verified to ensure authenticity, data integrity, and issuer validity. [Source](https://untp.unece.org/docs/0.7.0/specification/VerifiableCredentials)
 
 ---
 

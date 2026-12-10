@@ -4,32 +4,59 @@ sidebar_position: 9
 
 # Signing in
 
-> **This page is a work-in-progress stub.** The outline below shows what's coming. If you need the finished version sooner, [open an issue](https://github.com/pyx-industries/pyx-resources/issues).
+You have one Pyx account. It works on the Dashboard, the forum and the chat.
 
-You have **one Pyx account** that signs you into the three places community work happens: the dashboard, the forum, and the chat. One password, one profile, one identity.
+| Where | Address | What to click |
+|---|---|---|
+| Dashboard | [community.pyx.io](https://community.pyx.io) | **Log in** |
+| Forum | [forum.community.pyx.io](https://forum.community.pyx.io) | **Log In** |
+| Chat | [chat.pyx.io](https://chat.pyx.io) | **Log in with Pyx Community SSO** |
 
-## The three places
+All three take you to the same Pyx sign-in page. Once you've signed in on one, the others can use the same sign-in, but you still need to click the button on each of them.
 
-- **Dashboard** — the feed, at `community.pyx.io`
-- **Forum** — longer-form discussions, at `forum.community.pyx.io`
-- **Chat** — real-time work, at `chat.pyx.io`
+## Your first time
 
-All three authenticate against the same identity service, so a sign-in on one carries to the others.
+1. Go to the [Dashboard](https://community.pyx.io) and click **Log in**.
+2. Click **Register**.
+3. Choose **With username and password**, **Google** or **GitHub**, and follow the steps.
+4. Back on the Dashboard, answer a few questions to [set up your feed](./pyx-dashboard.md).
 
-## Signing in for the first time
+![The Pyx sign-in page, with Register, Google and GitHub](img/261211signin01.png)
 
-Click **Sign in** on any of the three sites. You'll be taken to the identity page, which asks for your email and password — or lets you create an account if you don't have one yet. Once that's done, you're sent back to the site you came from, now signed in.
+You don't need to register again for the forum or the chat. Your account there is made the first time you log in.
 
-## Resetting your password
+## Logging in after that
 
-From the identity page, use **Forgot password**. The email that arrives is from Pyx's identity service — that's the right address; it's not spam.
+Use the same way you registered. If that was with a password, type your email under **Login Name** and click **Next**.
 
-## To be written
+The chat shows a few other options too. **Log in with Pyx Community SSO** is the one for your Pyx account.
 
-- Screenshot walkthrough of first sign-in
-- What to do if sign-in fails
-- Changing your display name, avatar, and username
-- What happens to your forum / chat accounts if you change your email
-- Signing out and signing in as someone else
+![The chat login page, with Log in with Pyx Community SSO under the other options](img/261211signin02.png)
 
-See also: [Your work and your communities](./your-work-and-your-communities.md).
+## If you already had a forum or chat account
+
+Use the same email address for your Pyx account, and your old posts and messages come with you. A different email gives you a new, empty account. If that's happened, email **site@pyx.io** and we'll connect you to the old one.
+
+## Your name and username
+
+You can change your Dashboard username in **Settings**. It can have lowercase letters, numbers and hyphens, and needs 3 to 30 characters. This doesn't change your forum or chat username.
+
+Your name comes from your Pyx account, so you can see it in **Settings** but not change it there.
+
+## Logging out
+
+Logging out of the Dashboard only logs you out of the Dashboard. You stay logged in on the forum, the chat and the Pyx sign-in page. The Dashboard also logs you out by itself after 8 hours.
+
+On a shared computer, use a private window and close it when you're done. A private window also works if you need to log in as someone else.
+
+## If something goes wrong
+
+- **You see a line of code with `missing_login_tx`.** Logging in took longer than 10 minutes, or your browser is blocking cookies. Go back to the Dashboard and click **Log in** again.
+- **Your forum or chat account is empty.** You probably used a different email. See [above](#if-you-already-had-a-forum-or-chat-account).
+- **Anything else.** Email **site@pyx.io**.
+
+## See also
+
+- [The Dashboard guide](./pyx-dashboard.md)
+- [The forum guide](./forum-discourse.md)
+- [The chat guide](./pyxchat-zulip.md)

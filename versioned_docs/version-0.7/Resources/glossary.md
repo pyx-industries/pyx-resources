@@ -34,7 +34,7 @@ A credential containing key information about a facility's characteristics, cert
 ---
 
 #### Digital Identity Anchor (DIA)
-A credential that establishes the verifiable identity of an entity (person, business, or device) within a supply chain or value chain ecosystem. [Source](https://spec-untp-fbb45f.opensource.unicc.org/docs/specification/AnchorCredential)
+A credential that establishes the verifiable identity of an entity (person, business, or device) within a supply chain or value chain ecosystem. [Source](https://untp.unece.org/docs/0.7.0/specification/DigitalIdentityAnchor)
 
 ---
 
@@ -54,8 +54,28 @@ Verifiable records of specific actions or changes in the lifecycle of a product 
 
 ---
 
+#### Identifier Scheme
+A type of identifier with its own rules, such as the Global Trade Item Number (GTIN) for products or the Australian Business Number (ABN) for Australian businesses. The scheme says what a valid identifier looks like. [Source](https://uncefact.github.io/tests-untp/docs/reference-implementation/api/identifiers#what-is-an-identifier-scheme)
+
+---
+
 #### Identity Resolver
 A tool that takes a product, facility or organisational identifier (such as a barcode, QR code or DID) and returns the set of verifiable credentials or links associated with that identifier. It supports discoverability and traceability in a trust-architecture ecosystem. [Source](https://spec-untp-fbb45f.opensource.unicc.org/docs/specification/IdentityResolver)
+
+---
+
+#### Namespace
+In the Identity Resolver, the name that groups related types of identifiers. For example, the `gs1` namespace can hold GTINs and serial numbers. It is the first part of an identifier's address after `/api/v4/`. [Source](https://pyx-industries.github.io/pyx-identity-resolver/docs/understanding-the-service/how-it-works)
+
+---
+
+#### Registrar
+An organisation that defines and looks after one or more identifier schemes. For example, GS1 is the registrar for the GTIN, and the Australian Taxation Office is the registrar for the ABN. [Source](https://uncefact.github.io/tests-untp/docs/reference-implementation/api/registrars#what-is-a-registrar)
+
+---
+
+#### Tenant
+An organisation's own separate space in the Reference Implementation. Its credentials, identifiers and settings can't be seen by other tenants. [Source](https://uncefact.github.io/tests-untp/docs/reference-implementation/system-architecture#multi-tenancy)
 
 ---
 
@@ -65,7 +85,7 @@ Make existing trust verifiable. A trust anchor — such as a national land, trad
 ---
 
 #### UNTP Extension
-An add-on or customisation of the United Nations Transparency Protocol (UNTP) that allows sectors, regulators, or organisations to define additional schemas, policies, or logic beyond the core UNTP specification. Extensions enable flexibility while maintaining interoperability with the base protocol. [Source](https://spec-untp-fbb45f.opensource.unicc.org/docs/extensions)
+An add-on or customisation of the United Nations Transparency Protocol (UNTP) that allows sectors, regulators, or organisations to define additional schemas, policies, or logic beyond the core UNTP specification. Extensions enable flexibility while maintaining interoperability with the base protocol. [Source](https://untp.unece.org/docs/0.7.0/tools-and-support/ExtensionsMethodology)
 
 ---
 

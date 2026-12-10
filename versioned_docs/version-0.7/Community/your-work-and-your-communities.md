@@ -12,8 +12,8 @@ This page explains what each one means and when you'd want the others.
 
 When you sign in, a few things belong to you and only you:
 
-- **Your identity.** One Pyx account, one profile, one set of signing keys. If every community you belong to disappeared tomorrow, these stay yours.
-- **Your credentials.** Anything you issue as yourself — your Digital Facility Record, your organisation's Digital Corporate Record — is attached to your identity, not to a community.
+- **Your identity.** One Pyx account and one profile. If every community you belong to disappeared tomorrow, you'd still have both.
+- **Your credentials (coming soon).** You can't issue credentials from the Dashboard yet. When you can, starting with the Digital Facility Record, they'll belong to you and not to a community.
 - **Your view of the public web.** Default topics, public initiatives, and the people who've made themselves findable.
 
 You can do meaningful work with just this. You don't need to belong to any community to start.
@@ -42,7 +42,7 @@ What's yours when you create one:
 - **You choose who's in.** For private initiatives, nothing appears in search; the only way in is an invite from you.
 - **You can [hand it off](./handing-off-an-initiative.md).** Chair is a role, not an identity — if someone else should run it later, you transfer the chair hat and stay on as an architect, a follower, or neither.
 
-A small practical note: to create an **initiative**, you need to have engaged with Pyx at least once — following a topic or being part of another space is enough. This exists so brand-new accounts can't immediately spin up initiatives before they've seen how one works. Creating a **topic** has no such gate.
+Anyone signed in can start a topic. To start an initiative, follow or start a topic first (the Trust Architecture one you get when you join doesn't count). The [Dashboard guide](./pyx-dashboard.md) shows how to run both.
 
 ## Deciding who sees what
 
@@ -55,9 +55,9 @@ A small practical note: to create an **initiative**, you need to have engaged wi
 
 ## What happens if you leave
 
-Everything personal stays with you. You stop seeing the community's feed, lose any role you had in it, and are removed from its forum group. Anything you contributed to shared spaces stays where you put it — like a comment in a conversation — unless you remove it yourself.
+To leave, unfollow the community. It drops out of My Spaces, and if it's a private initiative you lose its forum category too. Your profile stays yours, and anything you posted stays up unless you delete it.
 
-If you're the chair, you [transfer that role](./handing-off-an-initiative.md) before leaving. The community doesn't go with you.
+If you have a role, give that up first, because unfollowing doesn't remove it. Architects can ask the chair to step them down. If you're the chair, [hand it off](./handing-off-an-initiative.md) to someone else first.
 
 ## Where to go next
 

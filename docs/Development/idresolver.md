@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
-tested_with: "Identity Resolver 4.0.1"
-last_verified: 2026-12-03
+tested_with: "Identity Resolver 4.1.0 and 4.0.1"
+last_verified: 2026-12-10
 ---
 
 # Pyx Identity Resolver
@@ -11,7 +11,7 @@ This Knowledge Base page explains what an identity resolver is, how it relates t
 It is intended for technical implementers and trust architects working on registry-based assurance, digital product labelling, decentralised identifiers, or system-wide traceability in trade, ESG, and supply chain ecosystems.
 
 :::note Version
-This page was checked against **Pyx Identity Resolver 4.0.1**, the version bundled with the [UNTP reference implementation](https://github.com/uncefact/tests-untp), in December 2026. The newest tagged version is 4.1.0. The [IDR documentation](https://pyx-industries.github.io/pyx-identity-resolver/) has a separate version for each release.
+This page was checked on 10 December 2026 against **Pyx Identity Resolver 4.0.1**, the version bundled with the [UNTP reference implementation](https://github.com/uncefact/tests-untp), and against the newest version, **4.1.0**. The steps work the same on both. The [IDR documentation](https://pyx-industries.github.io/pyx-identity-resolver/) has a separate version for each release.
 :::
 
 Looking for the latest guidance on using the Pyx Identity Resolver (IDR) Service? Check out the full set of updated documentation here:

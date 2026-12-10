@@ -268,7 +268,7 @@ A **Digital Conformity Credential** provides structured and verifiable informati
 
 ### Step 1: Review UNTP Implementation Guidance and UNTP Schema
 
-- Begin by reviewing the official [UNTP Implementation Guidance](https://untp.unece.org/docs/0.7.0/specification/ConformityCredential) for DCCs.
+- Begin by reviewing the official [Conformity Credential specification](https://untp.unece.org/docs/0.7.0/specification/ConformityCredential) for DCCs.
 - Familiarize yourself with the schema structure, key components, and best practices.
 - Review the **ConformityCredential** object to understand its structure.
 - Explore fields such as `@context`, `id`, `issuer`, `issuedDate`, `conformityScope`, and `evidence`.

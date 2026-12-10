@@ -55,7 +55,7 @@ Verifiable records of specific actions or changes in the lifecycle of a product 
 ---
 
 #### Identifier Scheme
-A type of identifier with its own rules, such as the GTIN for products or the ABN for Australian businesses. The scheme says what a valid identifier looks like. [Source](https://uncefact.github.io/tests-untp/docs/reference-implementation/api/identifiers#what-is-an-identifier-scheme)
+A type of identifier with its own rules, such as the Global Trade Item Number (GTIN) for products or the Australian Business Number (ABN) for Australian businesses. The scheme says what a valid identifier looks like. [Source](https://uncefact.github.io/tests-untp/docs/reference-implementation/api/identifiers#what-is-an-identifier-scheme)
 
 ---
 

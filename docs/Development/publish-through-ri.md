@@ -1,6 +1,7 @@
 ---
-sidebar_position: 4
+sidebar_position: 3.5
 tested_with: "tests-untp 36df5a0, Identity Resolver 4.0.1"
+last_verified: 2026-12-10
 ---
 
 # Publish a Product Passport through the Reference Implementation
@@ -13,6 +14,10 @@ It is for developers and analysts who can run the local Docker stack and use `cu
 At the end you have a passport for GTIN `09359502000034`, serial `12345`, issued by the Reference Implementation, and the identifier resolves to the passport through the Identity Resolver.
 
 Need help? Join our [UNTP community chat](https://chat.pyx.io/#narrow/stream/25-Community---UNTP-Topics) for live support.
+:::
+
+:::note Last checked
+These steps were last checked on 10 December 2026 against [uncefact/tests-untp](https://github.com/uncefact/tests-untp) at commit `36df5a0` (Reference Implementation v0.7.3, Identity Resolver 4.0.1).
 :::
 
 ## Before you start
@@ -42,10 +47,8 @@ The commands use three values that earlier steps return. `REGISTRAR_ID` comes fr
     TOKEN=paste-the-access_token-here
     ```
 
-    {/* <!-- TO TEST: the token request returns 200 and the response carries a non-empty access_token --> */}
     You should see a JSON object with `access_token`, `expires_in` and `token_type`. If a later step returns `401`, the token has expired. Repeat this step.
 
-    {/* Source: tests-untp documentation, reference-implementation/authentication/authentication.md, "Obtaining a token". */}
 
 2. **Create a registrar**
 
@@ -66,14 +69,12 @@ The commands use three values that earlier steps return. `REGISTRAR_ID` comes fr
       -d @registrar.json
     ```
 
-    {/* <!-- TO TEST: registrar create returns 201 and GET /api/v1/registrars/{id} shows namespace gs1 --> */}
     You should get `201 Created` with the registrar, including its `id`. Copy it:
 
     ```bash
     REGISTRAR_ID=paste-the-registrar-id-here
     ```
 
-    {/* Source: tests-untp documentation, reference-implementation/api/registrars.md, "Create a registrar". */}
 
 3. **Create the GTIN scheme**
 
@@ -103,14 +104,12 @@ The commands use three values that earlier steps return. `REGISTRAR_ID` comes fr
       -d @scheme.json
     ```
 
-    {/* <!-- TO TEST: scheme create returns 201 and GET /api/v1/schemes/{id} shows the registrar, primaryKey gtin, the pattern and the qualifier --> */}
     You should get `201 Created` with the scheme, including its `id` and the `qualifiers` array. Copy the `id`:
 
     ```bash
     SCHEME_ID=paste-the-scheme-id-here
     ```
 
-    {/* Source: tests-untp documentation, reference-implementation/api/identifiers.md, "Create an identifier scheme". */}
 
 4. **Register the GS1 namespace with the Identity Resolver**
 
@@ -144,10 +143,8 @@ The commands use three values that earlier steps return. `REGISTRAR_ID` comes fr
       "http://localhost:3000/api/v4/identifiers?namespace=gs1"
     ```
 
-    {/* <!-- TO TEST: GET /api/v4/identifiers?namespace=gs1 returns the GTIN and serial application identifiers --> */}
     You should see the `gs1` namespace with the two application identifiers.
 
-    {/* Source: tests-untp documentation, reference-implementation/operations/custom-seed.md, "Identity Resolver (IDR) registrations"; Pyx Identity Resolver developer guide, "Identifier Management"; tests-untp issue #750. */}
 
 5. **Create the identifier**
 
@@ -167,14 +164,12 @@ The commands use three values that earlier steps return. `REGISTRAR_ID` comes fr
       -d @identifier.json
     ```
 
-    {/* <!-- TO TEST: identifier create returns 201; a non-matching value returns 400 and a duplicate returns 409 --> */}
     You should get `201 Created` with the identifier, including its `id`. Copy it:
 
     ```bash
     IDENTIFIER_ID=paste-the-identifier-id-here
     ```
 
-    {/* Source: tests-untp documentation, reference-implementation/api/identifiers.md, "Create an identifier". */}
 
 6. **Optional: add master data**
 
@@ -203,12 +198,10 @@ The commands use three values that earlier steps return. `REGISTRAR_ID` comes fr
       -d '[ { "name": "Example Product", "level": "MODEL", "producedByOrganisationId": "ORGANISATION_ID", "manufacturingFacilityId": "FACILITY_ID", "primaryIdentifierId": "IDENTIFIER_ID" } ]'
     ```
 
-    {/* <!-- TO TEST: all three create calls return 201 and the product detail shows the identifier value 09359502000034 --> */}
     You should get `201 Created` from each call, with an array that holds the new record. The product detail then shows the identifier value `09359502000034`.
 
     The match is exact and tenant-scoped. For a DPP 0.7.0 the Reference Implementation reads `modelNumber` for the product, `producedAtFacility.registeredId` for the facility and `relatedParty[].party.registeredId` for organisations. The payload in step 7 carries only `modelNumber`, so only the product record links. To link the others, give them primary identifiers of their own and add the matching `registeredId` values to the payload.
 
-    {/* Source: tests-untp documentation, reference-implementation/api/organisations.md, api/facilities.md and api/products.md; tests-untp issue #738, comment on the DPP 0.7.0 fields. */}
 
 7. **Issue the passport with publishing switched on**
 
@@ -268,12 +261,10 @@ The commands use three values that earlier steps return. `REGISTRAR_ID` comes fr
       -d @dpp-request.json
     ```
 
-    {/* <!-- TO TEST: issue returns 201 with a credentialId and no warning in the publish set --> */}
     You should get `201 Created` with `{"credentialId":"..."}` and no warnings. If a warning appears, note its exact code and fix the named prerequisite before you issue again. The credential is issued either way.
 
     The serial number does not come from the payload. Without `qualifierPath` the link is published for the product model at `/`, not for the serial. Set `publishingOptions.identifierSchemeId` only when the same value exists under more than one scheme.
 
-    {/* Source: tests-untp documentation, reference-implementation/api/credentials.md, "Stage 8: IDR Publishing (Optional)" and the publishing options table. */}
 
 8. **Look it up through the Identity Resolver**
 
@@ -283,7 +274,6 @@ The commands use three values that earlier steps return. `REGISTRAR_ID` comes fr
     http://localhost:3000/api/v4/gs1/01/09359502000034/21/12345
     ```
 
-    {/* <!-- TO TEST: with the default untp:dpp link and text/html, the browser URL redirects to the RI verify page at http://localhost:3003/verify --> */}
     The Identity Resolver should redirect you to the passport's verify page. The path uses the `ai` code `01` for the GTIN; the shortcode `gtin` also resolves, but `01` is the standard public form. Software can ask for every link at once:
 
     ```bash
@@ -291,10 +281,8 @@ The commands use three values that earlier steps return. `REGISTRAR_ID` comes fr
       http://localhost:3000/api/v4/gs1/01/09359502000034/21/12345
     ```
 
-    {/* <!-- TO TEST: the linkset has an entry for the DPP link type whose href points at the published verify page and credential --> */}
-    You should see a linkset with an entry for the DPP link type that points at your passport. The `Accept` header asks for the linkset; without it, the same URL redirects to the default target.
+    You should see a linkset with an entry for the DPP link type that points at your passport. The `Accept` header asks for the linkset; without it, the same URL redirects to the default target. Each time you issue with publishing on, the new passport's links are added and become the default.
 
-    {/* Source: Pyx Identity Resolver developer guide, "Link Resolution"; tests-untp documentation, reference-implementation/api/credentials.md, "Human verification link". */}
 
 :::tip[Why publish through the Reference Implementation]
 Publishing is one call at issuance. The Reference Implementation resolves the identifier, picks the resolver from the scheme, registrar or tenant default, and registers the link for you, including a link to its own verify page built from `RI_APP_URL`. Doing it by hand means more calls, and the hand-made link can drift from the credential you issued.
@@ -308,5 +296,6 @@ Publishing is one call at issuance. The Reference Implementation resolves the id
 | The identifier is not registered (`PUBLISH_IDENTIFIER_UNKNOWN`) | A `PUBLISH_IDENTIFIER_UNKNOWN` warning in a `201` response. | Create the identifier under the scheme (step 5). If you set `publishingOptions.identifierSchemeId`, check that the named scheme holds the value. |
 | The value is under two schemes (`PUBLISH_IDENTIFIER_AMBIGUOUS`) | A `PUBLISH_IDENTIFIER_AMBIGUOUS` warning in a `201` response. | Set `publishingOptions.identifierSchemeId` to `SCHEME_ID` and issue again. |
 | The scheme or registrar is incomplete (`PUBLISH_SCHEME_INCOMPLETE`) | A `PUBLISH_SCHEME_INCOMPLETE` warning in a `201` response. | Check that the scheme has `primaryKey` and the registrar has `namespace` (steps 2 and 3). |
-| The resolver rejects the link (`IDR_PUBLISH_FAILED`) | `IDR_PUBLISH_FAILED` with a 404 and `Identifier not found`. | The namespace is not registered with the resolver. Do step 4, then issue again. |
+| The resolver rejects the link (`IDR_PUBLISH_FAILED`) | An `IDR_PUBLISH_FAILED` warning in a `201` response: "The identity resolver rejected the credential links". | Usually the namespace isn't registered with the resolver. Do step 4, then issue again. |
+| The lookup still shows links from an earlier run | Old links in the linkset after `docker compose down -v`. | The resolver keeps its data in the `minio_data` folder inside your `tests-untp` folder, which `down -v` doesn't remove. That's harmless: each publish adds links, and the newest becomes the default. |
 | `401` from the Reference Implementation | `401 Unauthorized`. | The token has expired (it lasts 5 minutes). Repeat step 1. |

@@ -28,8 +28,8 @@ The **UNTP schemas** define standardized data structures for global interoperabi
 ### Useful Links:
 
 - [UNTP Core Domain](https://jargon.sh/user/unece/untp-core/v/0.5.0/artefacts/readme/render#untp-core-domain)
-- [UNTP Architecture Overview](https://uncefact.github.io/spec-untp/docs/specification/Architecture/)
-- [Verifiable Credentials Specification](https://uncefact.github.io/spec-untp/docs/specification/VerifiableCredentials/)
+- [UNTP Architecture Overview](https://untp.unece.org/docs/0.7.0/specification/Architecture)
+- [Verifiable Credentials Specification](https://untp.unece.org/docs/0.7.0/specification/VerifiableCredentials)
 
 ---
 
@@ -135,7 +135,7 @@ Here are some practical tips to help you navigate and work with JSON and UNTP sc
 
 ### 2. **Learn from UML Diagrams**
 
-- Use the UML diagrams provided in the [UNTP Architecture Overview](https://uncefact.github.io/spec-untp/docs/specification/Architecture/) to visualize relationships between objects and understand the data structure.
+- Use the UML diagrams provided in the [UNTP Architecture Overview](https://untp.unece.org/docs/0.7.0/specification/Architecture) to visualize relationships between objects and understand the data structure.
 
 ### 3. **Understand Arrays (**`[]`**)**
 
@@ -155,7 +155,7 @@ Here are some practical tips to help you navigate and work with JSON and UNTP sc
 
 - Always consult the official UNTP schema documentation for definitions and examples: 
   - [UNTP Core Schema](https://jargon.sh/user/unece/untp-core/v/0.5.0/artefacts/readme/render#untp-core-domain)
-  - [Verifiable Credentials Specification](https://uncefact.github.io/spec-untp/docs/specification/VerifiableCredentials/)
+  - [Verifiable Credentials Specification](https://untp.unece.org/docs/0.7.0/specification/VerifiableCredentials)
 
 ### 6. **Break Down Complex Structures**
 
@@ -176,7 +176,7 @@ A **Digital Product Passport** is a structured, verifiable credential containing
 
 ### Useful Links:
 
-- [Digital Product Passport Overview](https://uncefact.github.io/spec-untp/docs/specification/DigitalProductPassport/)
+- [Digital Product Passport Overview](https://untp.unece.org/docs/0.7.0/specification/DigitalProductPassport)
 - [UNTP DPP Schema](https://jargon.sh/user/unece/DigitalProductPassport/v/0.5.0/artefacts/readme/render)
 
 ---
@@ -259,7 +259,7 @@ A **Digital Conformity Credential** provides structured and verifiable informati
 
 ### Useful Links:
 
-- [Conformity Credential Overview](https://uncefact.github.io/spec-untp/docs/specification/ConformityCredential)
+- [Conformity Credential Overview](https://untp.unece.org/docs/0.7.0/specification/ConformityCredential)
 - [UNTP DCC Schema](https://jargon.sh/user/unece/ConformityCredential/v/0.5.0/artefacts/readme/render)
 
 ---
@@ -268,7 +268,7 @@ A **Digital Conformity Credential** provides structured and verifiable informati
 
 ### Step 1: Review UNTP Implementation Guidance and UNTP Schema
 
-- Begin by reviewing the official [UNTP Implementation Guidance](https://uncefact.github.io/spec-untp/docs/specification/ConformityCredential#implementation-guidance) for DCCs.
+- Begin by reviewing the official [Conformity Credential specification](https://untp.unece.org/docs/0.7.0/specification/ConformityCredential) for DCCs.
 - Familiarize yourself with the schema structure, key components, and best practices.
 - Review the **ConformityCredential** object to understand its structure.
 - Explore fields such as `@context`, `id`, `issuer`, `issuedDate`, `conformityScope`, and `evidence`.

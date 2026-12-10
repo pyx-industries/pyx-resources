@@ -1,5 +1,7 @@
 ---
 sidebar_position: 2
+tested_with: "tests-untp 36df5a0, Identity Resolver 4.0.1"
+last_verified: 2026-12-02
 ---
 
 # How to Launch a Local UNTP Reference Implementation
@@ -10,18 +12,34 @@ sidebar_position: 2
 Need help? Join our [💬 UNTP community chat](https://chat.pyx.io/#narrow/stream/25-Community---UNTP-Topics) for live support.
 :::
 
-## The UNTP Test Suite Includes:
+:::note Last checked
+These steps were last checked on 2 December 2026 against [uncefact/tests-untp](https://github.com/uncefact/tests-untp) at commit `36df5a0` (Reference Implementation v0.7.3). The project moves quickly; if something here no longer matches, the project's own [Quick Start](https://uncefact.github.io/tests-untp/docs/next/reference-implementation/quick-start) is the source of truth.
+:::
 
-- **Verifiable Credential Service (VCkit)**: Manages DIDs and issues, verifies, and revokes Verifiable Credentials.
-- **Storage Service**: Stores UNTP credentials.
-- **Identity Resolver Service (IDR)**: Manages links to data (including UNTP credentials) that are associated with identifiers.
-- **Mock GS1 IDR Service**: Stand-in resolver for GS1.
-- **Database (Postgres)**: Required for VCkit.
+## What You'll Be Running
+
+Everything runs in Docker. One command starts all of these:
+
+| Service | What it does | Address |
+|---|---|---|
+| **Reference Implementation** (`ri`) | Issues and verifies UNTP credentials. Its main interface is a REST API | http://localhost:3003 |
+| **Reference Implementation Worker** (`ri-worker`) | Runs background jobs for the Reference Implementation | none |
+| **Keycloak** (`keycloak`) | Sign-in server: user logins and API tokens | http://localhost:8080 |
+| **Verifiable Credential Service** (`vckit-api`) | Signs and verifies credentials; manages DIDs | http://localhost:3332 |
+| **Storage Service** (`storage-service`) | Stores issued credentials (encrypted by default) | http://localhost:3334 |
+| **Identity Resolver** (`identity-resolver-service`) | The [Pyx Identity Resolver](./idresolver.md): links identifiers such as GS1 GTINs to their credentials | http://localhost:3000/api/v4 |
+| **Object Store** (`identity-resolver-service-object-store`) | MinIO storage for the Identity Resolver | http://localhost:9000 |
+| **Databases** (`db`, `ri-db`) | PostgreSQL for the credential service and the Reference Implementation | localhost:5432, localhost:5433 |
+| **UNTP Playground** (`untp-playground`) | Checks a credential against the UNTP specification | http://localhost:4000 |
+| **Documentation** (`documentation`) | The project's own documentation site | http://localhost:3002 |
 
 ## Prerequisites
 
-- Docker Desktop - https://docs.docker.com/desktop/
-- Node Version Manager (NVM) - Install through CLI explained later
+- **Docker with Docker Compose.** On Windows and macOS, install [Docker Desktop](https://docs.docker.com/desktop/). On Linux, [Docker Engine](https://docs.docker.com/engine/install/) with the Compose plugin is enough.
+- **Git** (or download the ZIP from GitHub).
+- About **10 GB of free disk space** for the Docker images.
+
+You do **not** need Node.js, Yarn or NVM to run the Reference Implementation this way. Node is only needed if you want to change the Reference Implementation's code (see [Developing the Reference Implementation](#developing-the-reference-implementation) below).
 
 ## Skill Level
 
@@ -30,139 +48,172 @@ Need help? Join our [💬 UNTP community chat](https://chat.pyx.io/#narrow/strea
 
 ## Steps
 
-1. Clone/Download the UNTP Reference Implementation and Test Suite from a Terminal CLI or directly from GitHub
-    1. If using Git terminal (recommended), use Git to clone the repo
-        
+1. **Get the code**
+    1. Clone the repository with Git (recommended):
+
         ```bash
         git clone https://github.com/uncefact/tests-untp.git
-        ```
-        
-    2. Or download as ZIP directly from the link:  https://github.com/uncefact/tests-untp
-        
-        ![Download ZIP from GitHub](/img/dev_docs/250821zip.png)
-        
-2. Install Prerequisites
-    1. Change to test-untp working directory
-        
-        ```bash
         cd tests-untp
         ```
-        
-    2. Install NVM 20.12.2 and follow prompts to confirm version
-        
-        ```bash
-        nvm install 20.12.2
-        nvm use 20.12.2
-        ```
-        
-    3. Install Yarn 1.22.22
-        
-        ```bash
-        npm install -g yarn@1.22.22
-        ```
-        
-    4. ****CRITICAL****: Verify Node version is actually 20.12.2 - Node Version Manager behaves differently depending on your local Operating System.  Verify the current running version of node, if it's not 20.12.2 you may need to explore this on your own (LLM Chat Services are great for this) to ensure that 20.12.2 is running
-        
-        ```bash
-        node -v
-        ```
-        
-    5. **If you see a different version (common on Windows):**
-        1. Close your terminal completely and reopen it
-        2. Run `nvm use 20.12.2` again
-        3. If still wrong, try running commands in Command Prompt instead of Git Bash
-        4. Or manually set PATH: `export PATH="/c/Users/[username]/AppData/Roaming/nvm/v20.12.2:$PATH"`
-    6. Once 20.12.2 is confirmed to be running, you can move on to next step.
-3. Launch Docker Compose Services
-    1. Launch Docker Desktop
-        1. Verify Docker is running:
-            
-            ```bash
-            docker --version
-            ```
-            
-        2. If this fails, make sure Docker Desktop is fully started
-    2. Launch Docker "Backing Services" Images
-        
-        ```bash
-        SEEDING=true docker compose up -d
-        ```
-        
-    3. You will see a result like this which can take several minutes to complete
-        
-        ![Docker Compose Seeding](/img/dev_docs/250821seeddock.png)
-        
-    4. Final Version Check before launching the Reference Implementation - Check Node and Yarn Versions
-        
-        ```bash
-        node -v
-        yarn -v
-        ```
-        
-        1. Node 20.12.2
-        2. Yarn 1.22.22
-    5. Once versions are confirmed, proceed to launch the Reference Implementation in Step 4
-4. Install and Launch Reference Implementation - This will take several minutes (10+)
-    
-    ```bash
-    yarn install
-    yarn build
-    yarn start
-    ```
-    
-    1. Windows WSL Configuration Fix
-        1. Issue - On Windows with Git Bash/WSL, the original instructions fail due to environment variable syntax incompatibility.
-        2. Solution: Fix Environment Variable Handling
-        3. Navigate to mock-app package
-            
-            ```bash
-            cd packages/mock-app
-            
-            ```
-            
-        4. Install cross-env
-            
-            ```bash
-            yarn add --dev cross-env
-            
-            ```
-            
-        5. Update package.json start script
-            1. Edit `packages/mock-app/package.json` and change:
-                
-                **From:**
-                
-                ```json
-                "start": "PORT=3003 craco start"
-                
-                ```
-                
-                **To:**
-                
-                ```json
-                "start": "cross-env PORT=3003 craco start"
-                
-                ```
-                
-        6. Test the fix
-            
-            ```bash
-            cd ../..
-            yarn start
-            
-            ```
-            
-        7. Expected Results
-            1. No `'PORT' is not recognized as an internal or external command` error
-            2. Development server starts successfully on port 3003
-            3. **App loads at http://localhost:3003**
 
-### The Reference Implementation should now be running in your browser
+    2. Or download it as a ZIP from https://github.com/uncefact/tests-untp, unzip it, and open a terminal in the `tests-untp` folder.
+
+        ![Download ZIP from GitHub](/img/dev_docs/250821zip.png)
+
+2. **Create your settings file**
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    The defaults work for local use. This file is required: the stack reads its encryption key and other settings from it.
+
+3. **Check that the ports are free**
+
+    The services need these ports on your computer: **3000, 3002, 3003, 3332, 3334, 4000, 5432, 5433, 8080, 9000, 9090 and 9990**.
+
+    - If **8080** is already used by something else, set another port in `.env`, for example `KEYCLOAK_PORT=8088`. Keycloak will then be at that port instead.
+    - Any other port is set directly in `docker-compose.yml`. To change one, create a `docker-compose.override.yml` file rather than editing the original.
+
+4. **Point the Playground at your local credential service**
+
+    In `.env`, find the `VERIFICATION_SERVICE_URL` line and change it to:
+
+    ```bash
+    VERIFICATION_SERVICE_URL=http://vckit-api:3332/agent/routeVerificationCredential
+    ```
+
+    :::warning Why this matters
+    By default the Playground sends credentials to a public verification server that rejects the local token, so every credential fails its "Credential Verification" check, even valid ones.
+    :::
+
+5. **Start everything**
+
+    ```bash
+    docker compose up -d --build
+    ```
+
+    The first run downloads and builds about 10 GB of images and can take 10–15 minutes. Later starts take a minute or two. On first start the Reference Implementation sets up its database and default data automatically.
+
+6. **Check it's running**
+
+    ```bash
+    docker compose ps
+    ```
+
+    All services should show `Up`, and most should show `(healthy)` after a minute or two. Then:
+
+    ```bash
+    curl http://localhost:3003/api/health
+    ```
+
+    You should see `{"status":"healthy",...}`.
+
+### The Reference Implementation is now running
+
+The Reference Implementation is **API-first**: its web pages are still being built, so you'll mostly use it through its REST API. Its interactive API documentation is at http://localhost:3003/api-docs.
+
+To issue and verify your first credential, continue to [Create and Verify a Digital Product Passport](./create-verify-dpp.md).
 
 ---
 
+## Signing In
+
+You don't need the browser sign-in to use the API (the next guide uses an API token instead), but it's there if you want it.
+
+The local sign-in server comes with two test accounts:
+
+| Username | Password |
+|---|---|
+| `admin@example.com` | `changeme` |
+| `user@example.com` | `changeme` |
+
+:::warning Browser sign-in needs a workaround
+With the current settings, browser sign-in fails in two ways: you see **"Unable to sign in"**, and then the login page tries to send you to `keycloak:8080`, an address your browser can't find. To fix both (this needs Keycloak on port **8080**):
+
+1. Create `docker-compose.override.yml` in the `tests-untp` folder (or add to it, if you already made one):
+
+    ```yaml
+    services:
+      ri:
+        environment:
+          AUTH_URL: http://localhost:3003
+          AUTH_OIDC_AUTHORIZATION_URL: http://keycloak:8080/realms/ri-local/protocol/openid-connect/auth
+    ```
+
+2. Add this line to your computer's hosts file (`/etc/hosts` on macOS and Linux, `C:\Windows\System32\drivers\etc\hosts` on Windows; you need admin rights):
+
+    ```
+    127.0.0.1 keycloak
+    ```
+
+3. Restart the Reference Implementation: `docker compose up -d ri`
+
+Then open http://localhost:3003 and choose **Sign in with Keycloak**. The dashboard is currently a placeholder that shows your user details.
+:::
+
+---
+
+## Stopping and Restarting
+
+```bash
+docker compose down        # stop everything, keep your data
+docker compose up -d       # start again
+```
+
+To delete all data and start fresh, run `docker compose down -v`. The Identity Resolver's data is in the `./minio_data` folder, which you also need to delete (on Linux it belongs to root, so use `sudo rm -rf ./minio_data`).
+
+---
+
+## Troubleshooting
+
+### `all predefined address pools have been fully subnetted`
+
+Docker has run out of network ranges, usually because the machine already has many Docker projects. Add this to `docker-compose.override.yml`, creating it if needed (any range that is free on your network will do), then run `docker compose up -d` again:
+
+```yaml
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 10.99.0.0/24
+```
+
+### `ri` or `untp-playground` stops straight away with `EACCES: permission denied`
+
+The error mentions a folder such as `.../public/icons`. Your copy of the code isn't readable by other users, which is common when your system's default file permissions are strict. In the `tests-untp` folder run:
+
+```bash
+chmod -R u+rwX,go+rX .
+docker compose build ri untp-playground
+docker compose up -d
+```
+
+### `port is already allocated`
+
+Another program is using that port. See [step 3](#steps).
+
+### Verifying a stored credential times out after about 10 seconds
+
+The Reference Implementation reads stored credentials back through your computer's published ports. Check that your firewall lets Docker containers reach the host.
+
+---
+
+## Developing the Reference Implementation
+
+Only follow this if you want to change the Reference Implementation's code. It needs **Node.js 22.22.2 or newer** and **pnpm 9.15.4** (installed through Corepack). Yarn and Node 20 no longer work with this project.
+
+```bash
+nvm install 22 && nvm use 22
+corepack enable
+pnpm install
+pnpm build
+```
+
+Because the Docker stack already runs the Reference Implementation on port 3003, stop that copy first (`docker compose stop ri ri-worker`) and follow the extra Keycloak step in the project's [Local Development](https://github.com/uncefact/tests-untp#local-development) instructions before running `pnpm start` and `pnpm start:worker`.
+
 :::tip
-Development server startup can take several minutes on first launch - this is normal.
+If you don't have NVM, install it from https://github.com/nvm-sh/nvm. If `nvm use` reports that your `.npmrc` has a `prefix` setting that is "incompatible with nvm", run `nvm use --delete-prefix 22`.
 :::
 
 ---

@@ -1,0 +1,29 @@
+# Weekly dependency updates. Minor and patch updates come as one grouped
+# pull request per ecosystem, so there's at most one npm PR and one Actions
+# PR a week. Major updates (for example Docusaurus 3 to 4) come one per PR,
+# because they usually need changes. Nothing merges by itself: every PR is
+# built by "PR checks" and needs a review like any other.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Australia/Sydney
+    open-pull-requests-limit: 3
+    groups:
+      npm-minor-and-patch:
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Australia/Sydney
+    groups:
+      actions:
+        patterns: ["*"]

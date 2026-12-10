@@ -155,7 +155,7 @@ const config = {
             items: [
               {
                 label: 'Pyx Team',
-                href: 'https://www.pyx.io/about-us',
+                href: 'https://www.pyx.io/about.html',
               },
               {
                 label: 'Site Feedback',

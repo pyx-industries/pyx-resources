@@ -23,6 +23,7 @@ These pages are in this section. Work through them in order:
 | [How to Launch a Local UNTP Reference Implementation](./launch-ri.md) | Run the UNTP reference implementation on your own computer with Docker. |
 | [Create and Verify a Digital Product Passport](./create-verify-dpp.md) | Issue a Digital Product Passport (DPP), check it in the UNTP Playground, and link it to its product identifier. |
 | [Pyx Identity Resolver](./idresolver.md) | Learn what an identity resolver does, then register and resolve a product identifier yourself. |
+| [How to Set Up the Pyx Toolkit](./toolkit-setup.md) | Run Pyx's open-source issuing tools and issue a practice Digital Facility Record (DFR). |
 
 The Trust Architecture section shows how to model credentials before you build them: [UNTP Credential Mapping](../Trust_Architecture/TA-stage2-datamapping.md) covers the DPP, the Digital Conformity Credential (DCC) and the Digital Facility Record (DFR).
 

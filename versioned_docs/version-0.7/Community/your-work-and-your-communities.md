@@ -1,5 +1,5 @@
 ---
-sidebar_position: 2
+sidebar_position: 5
 ---
 
 # Your work, and your communities
@@ -57,7 +57,7 @@ Anyone signed in can start a topic. To start an initiative, follow or start a to
 
 To leave, unfollow the community. It drops out of My Spaces, and if it's a private initiative you lose its forum category too. Your profile stays yours, and anything you posted stays up unless you delete it.
 
-If you have a role, give that up first, because unfollowing doesn't remove it. Architects can ask the chair to step them down. If you're the chair, [hand it off](./handing-off-an-initiative.md) to someone else first.
+If you have a role, give that up first, because unfollowing doesn't remove it. Architects can click **step down to follower** next to their name on the initiative's page. If you're the chair, [hand it off](./handing-off-an-initiative.md) to someone else first.
 
 ## Where to go next
 

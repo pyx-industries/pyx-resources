@@ -28,10 +28,11 @@ with your **Pyx account** — the same login works across the Dashboard, the
 | **Sign in** | "Log in", top-right at [community.pyx.io](https://community.pyx.io) | Sign in with your Pyx account (single sign-on). |
 | **Set up your home** | Onboarding (first sign-in) | Pick what describes you and the topics you care about — tailors your feed. |
 | **Read what's new** | Home feed | Aggregated activity from the blog, forum, chat, and curated sources. |
-| **Focus your feed** | Feed modes + topic toggles | Switch between **Hybrid**, **My Spaces**, and **Popular**; mute topics you don't want right now. |
+| **Focus your feed** | Feed modes + topic toggles | Switch between **Hybrid**, **My Spaces**, and **Popular**; show only some topics or sources, or hide them. |
 | **Follow a subject** | **Spaces → Topics** | Follow (or start) a Topic; it then feeds into your home. |
 | **Tidy your feed** | "Hide" on any feed card | Hide a source you don't want; manage the list in **Settings**. |
 | **Collaborate on something** | **Spaces → Initiatives** | Action-oriented Spaces with events and a dedicated forum category. |
+| **Explore credentials** | **Credentials → Graph discovery** | Paste a UNTP identifier and see the credentials connected to it. |
 | **Check your DMs** | Messages icon (top bar) | See and reply to your direct messages without leaving the Dashboard. |
 
 ![Pyx Dashboard home — the activity feed with source-label chips, the Hybrid / My Spaces / Popular toggles, and the spaces and upcoming-events sidebar](img/260616dashboard01.png)
@@ -66,13 +67,16 @@ activity drawn from across the community:
 - **Blog** posts (from [pulse.pyx.io](https://pulse.pyx.io))
 - **Forum** topics and discussions ([forum.community.pyx.io](https://forum.community.pyx.io))
 - **Chat** activity ([chat.pyx.io](https://chat.pyx.io))
+- **Community** posts: short posts from members, written at the top of the feed
+- **Credentials**: UNTP credentials streamed in from Identity Resolvers (see
+  [Credentials](#credentials) below)
 - **Curated news sources** — a hand-vetted set of feeds relevant to trust
   architecture, supply-chain transparency, digital product passports, and
   related areas, maintained by the Pyx team.
 
 Every card shows **where it came from**: a coloured **source label**
-(News, Blog, RSS, Forum, Chat, or Pinned) plus the specific source name —
-for example *"W3C – Blog"*. Click a card to open the original item in a new
+(News, Blog, RSS, Forum, Chat, Community, Credential, or Pinned) plus the
+specific source name — for example *"W3C – Blog"*. Click a card to open the original item in a new
 tab.
 
 ![Feed cards close up, showing the source-label chips and the Hide action](img/260616dashboard02.png)
@@ -87,10 +91,14 @@ Above the feed are three small mode buttons:
 - **Popular** — the most popular items across the whole community, with no
   follow-based boost.
 
-Just below your followed topics, each appears as a **toggle**. They're all
-**on** by default — click one to mute its items from the feed for now, click
-again to bring it back. (Want to change which topics you follow? Use **Edit**,
-which takes you to your Spaces.)
+Next to them are buttons for each source: **Pyx Pulse**, **Forum**, **News
+Feed**, **Community** and **IDR Stream** (credentials). The topics and
+initiatives you follow have buttons too.
+
+All of these work the same way. They start on, so everything shows. Click once
+to see **only** that one, click again to **hide** it, and click a third time to
+go back to normal. (Want to change what you follow? Use **Edit**, which takes
+you to your Spaces.)
 
 ### Hiding a source you don't want
 
@@ -188,7 +196,7 @@ each Space gets a **settings** panel (the gear) where you can:
 ## 🔗 How Initiatives connect to the Forum
 
 Each **Initiative** is paired one-to-one with a **category on the Forum** of
-the same name, created automatically the first time it's needed. This keeps the
+the same name, created automatically when the Initiative is. This keeps the
 Dashboard and the Forum in sync:
 
 - **Discussions and events** you start in the context of an Initiative are
@@ -218,6 +226,27 @@ See something in your feed worth talking about? Use **Start a discussion** on
 the card to open a forum thread about it — posted as you, with a link back to
 the item added automatically. (You'll need a forum account; if a thread already
 exists, the card links you straight to it with **Join the discussion**.)
+
+---
+
+## Credentials
+
+**Credentials** in the sidebar is where UNTP credentials come into the
+Dashboard.
+
+- **Graph discovery.** Paste the link for a product, facility, conformity
+  scheme, event or identity anchor, and click **Explore graph**. You'll see the
+  credentials connected to it, up to five levels deep. Looking doesn't add
+  anything. To follow one, click **+** to add it to the Pyx feed, or the arrow
+  next to it to add it to an Initiative you help run.
+- **Stream into an Initiative.** If you're a Chair or Architect, open the
+  Initiative's settings and click **Graph my credentials**. Pick the type
+  (DCC, DFR, DPP or DIA), paste its link from your Identity Resolver and click
+  **Start streaming**. New credentials show up in the Initiative's feed, checked
+  every 15 minutes.
+
+> **Note:** The Dashboard passes these credentials on with a link. It doesn't check
+> their signatures yet, so verify a credential before you rely on it.
 
 ---
 
@@ -282,10 +311,10 @@ preferences are on the way.
 
 ## 🔮 Coming soon
 
-- **Live credential stream (UNTP).** A stream of verifiable credentials from
-  trust architects' Identity Resolvers, surfaced as they're issued. This is on
-  the roadmap and **not yet live** — it's being wired up against a real
-  Identity Resolver.
+- **Connect IDR.** If you run an Identity Resolver, you'll be able to connect
+  it with an API key and stream everything it publishes, instead of adding
+  links one at a time.
+- **Signature checks** on streamed credentials, with a trust badge.
 
 *(We'll add new capabilities to this page as they ship.)*
 

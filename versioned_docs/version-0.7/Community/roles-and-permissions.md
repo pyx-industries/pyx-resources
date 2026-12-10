@@ -1,36 +1,69 @@
 ---
-sidebar_position: 3
+sidebar_position: 7
 ---
 
 # Roles and permissions
 
-> **This page is a work-in-progress stub.** The outline below shows what's coming. If you need the finished version sooner, [open an issue](https://github.com/pyx-industries/pyx-resources/issues).
+There are three roles in a space. Topics and initiatives use different names for them, but they work the same way.
 
-Everything you do inside a community sits on a three-level ladder. Everyone starts as a follower; the chair can promote followers who are pulling weight, and the chair can be transferred when it's time.
+| In an initiative | In a topic | What it means |
+|---|---|---|
+| Follower | Follower | You've joined |
+| Architect | Supporter | You help look after it |
+| Chair | Spokesperson | You're in charge. There's only one |
 
-## The ladder
+Whoever starts the space is its first chair or spokesperson.
 
-For an **initiative**:
+## What each role can do
 
-- **Follower** — anyone who's joined. Reads the feed, posts, replies.
-- **Architect** — promoted by the chair. Manages content, feed sources, invitations.
-- **Chair** — one per initiative. The chair has every architect power plus governance: visibility changes, roster management, and transferring the chair.
+| | Follower | Architect | Chair |
+|---|---|---|---|
+| See its activity in your feed | Yes | Yes | Yes |
+| Start a forum discussion from its feed (you need a forum account) | Yes | Yes | Yes |
+| Tag your post with the initiative | | Yes | Yes |
+| Edit its name, description and tags | | Yes | Yes |
+| Add news sources and pin up to five items | | Yes | Yes |
+| Add events and link related topics | | Yes | Yes |
+| Promote and demote people | | | Yes |
+| Invite people | | | Yes |
+| Change who can see it | | | Yes |
+| Hand it to someone else | | | Yes |
 
-For a **topic**, the same ladder reads as **follower → supporter → spokesperson**. Same mechanism, gentler language — topics are lighter-weight spaces by design.
+Topics are a bit simpler. They don't have events, invites or a visibility setting, and any signed-in member can tag a post with one.
 
-## How to get promoted
+## Finding your role
 
-The chair of a space decides. There's no application process — just participate visibly and the chair will usually reach out.
+Open **Spaces**. Your role shows on the card, under the name. If there's no role but the button says **Following**, you're a follower.
 
-## Platform roles (you probably don't have these)
+![Space cards showing a chair badge, an architect badge and plain Following buttons](img/261211spaces01.png)
 
-A few people operate across the whole platform — **moderators** help with content across every community, **admins** run the platform itself. These are set by platform staff, not inside Pyx. If you're wondering whether you have one, you don't.
+## Making someone an architect
 
-## To be written
+Only the chair can do this, and the person has to be following the initiative first.
 
-- Walk-through: how to see your own roles
-- Walk-through: how to promote a follower to architect (chair UX)
-- Walk-through: how to step back from a role
-- What happens when a role changes
+1. Open the initiative's page.
+2. Under **Architects**, find **Add an architect**.
+3. Choose the person and click **Add**.
 
-See also: [Handing off an initiative](./handing-off-an-initiative.md).
+![The Architects box as the chair sees it, with make chair, demote and Add an architect](img/261211spaces04.png)
+
+In a topic it says **Supporters** and **Add a supporter**.
+
+To undo it, click **demote** next to their name. They go back to being a follower. A chair can't remove anyone completely, because leaving is always up to you.
+
+## Stepping down
+
+Find your name under **Architects** on the initiative's page and click **step down to follower**. You'll still follow the initiative, but only the chair can make you an architect again. Supporters can do the same in a topic.
+
+![The Architects box as an architect sees it, with step down to follower next to their own name](img/261211spaces05.png)
+
+If you're the chair, [hand it off](./handing-off-an-initiative.md) first.
+
+## Pyx admins and moderators
+
+Some people on the Pyx team can also help out in any space. Moderators can do what an architect does, and admins can do what a chair does. Moderators only see a private initiative if they're in it.
+
+## See also
+
+- [Topics and initiatives](./initiatives-and-topics.md)
+- [The Dashboard guide](./pyx-dashboard.md)

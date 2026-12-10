@@ -1,39 +1,52 @@
 ---
-sidebar_position: 5
+sidebar_position: 6
 ---
 
 # Topics and initiatives
 
-> **This page is a work-in-progress stub.** The outline below shows what's coming. If you need the finished version sooner, [open an issue](https://github.com/pyx-industries/pyx-resources/issues).
+A topic is for following a subject. An initiative is for getting something done with other people. If you're not sure which one you need, start a topic.
 
-Pyx has two kinds of community space: **topics** and **initiatives**. They share the same backbone — follow, post, feed, roster — but they signal different levels of commitment.
+The [Dashboard guide](./pyx-dashboard.md) covers following them and running them. This page helps you pick one, start it and decide who can see it.
 
-## Side by side
+## Which one do I need?
 
 | | Topic | Initiative |
 |---|---|---|
-| **Signal** | Shared interest | Active working group |
-| **Who can create** | Any signed-in member | Members who've engaged with Pyx at least once (followed a topic or held a role somewhere) |
-| **Visibility options** | Always visible to signed-in members | Public, community, or private |
-| **Roles** | Follower / supporter / spokesperson | Follower / architect / chair |
-| **Forum presence** | Shares the main forum | Gets its own forum category automatically |
-| **Right for** | A topic area people want to track | A CAP, a pilot, a committee, a research push |
+| Good for | Keeping an eye on something, like battery passports | A pilot, a working group or a project |
+| Who can start one | Anyone signed in | Anyone who has followed or started a topic (the Trust Architecture one you get when you join doesn't count) |
+| Who can see it | Every signed-in member | You choose |
+| Forum category | No | Yes, its own |
+| Events and invites | No | Yes |
 
-## Visibility (initiatives only)
+You can't turn a topic into an initiative yet. If your topic turns into a real project, start an initiative and link the topic to it under **Related topics** in the settings.
 
-- **Public** — visible to anyone, even without signing in.
-- **Community** — visible to signed-in Pyx members; anyone can ask to follow.
-- **Private** — invisible except to invitees. Doesn't appear in search. The chair invites members by email.
+## Starting one
 
-## Choosing when you create
+1. In the sidebar, open **Spaces**, then **Topics** or **Initiatives**.
+2. Click **New topic** or **New initiative**.
+3. Type a name. If something similar already exists, you'll see it and can follow that instead.
+4. Add a short description. For an initiative, also choose who can see it.
+5. Click **Create & track**.
 
-If you're not sure, start with a topic. Topics are low-commitment — people can follow or ignore them, no pressure. If the conversation sharpens into real work with a defined group, flip it to an initiative (a topic can grow into an initiative without losing its content).
+You're in charge of it from then on, and the Dashboard starts finding news about it straight away.
 
-## To be written
+![Starting a topic, with a similar one suggested under the name](img/261211spaces03.png)
 
-- Walkthrough: creating a topic
-- Walkthrough: creating an initiative, including the gate for new accounts
-- When a chair should change visibility, and what happens to the forum category
-- How a topic becomes an initiative
+## Who can see an initiative
 
-See also: [Your work and your communities](./your-work-and-your-communities.md), [Roles and permissions](./roles-and-permissions.md), [Handing off an initiative](./handing-off-an-initiative.md).
+| Setting | Who can see the initiative's page |
+|---|---|
+| **Public** | Anyone, even without signing in |
+| **Pyx Community** | Signed-in members |
+| **Private** | Only its members, people you've invited and Pyx admins |
+
+![The three visibility choices when you start an initiative](img/261211spaces02.png)
+
+A private initiative doesn't show up in search, and the only way in is an invite from the chair, sent to the person's email address.
+
+The chair can change this later in **Initiative settings**. Going private doesn't undo what people have already read, so start private if you're unsure.
+
+## See also
+
+- [Roles and permissions](./roles-and-permissions.md)
+- [Handing off an initiative](./handing-off-an-initiative.md)

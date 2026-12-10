@@ -214,6 +214,7 @@ This takes about 10 minutes. You need Docker and a copy of the UNTP reference im
 | What you see | What to do |
 |---|---|
 | `Identifier not found` or `Cannot resolve link resolver` (404) | Register the scheme (step 2) and the link (step 3) first. With `accessRole`, a 404 means no link is tagged for that role. |
+| `description should not be empty` or `title should not be empty` (400) when registering links (step 3) | The resolver needs a `description` for the product and a `title` for each link. Add what's missing to `idr-link.json` and repeat step 3. |
 | `Invalid API Key` (401) | Add `-H "Authorization: Bearer test123"` to requests that create or change something. |
 | `Cannot GET /api/1.0.0/...` | Older guides used `/api/1.0.0`. Version 4 uses `/api/v4`. |
 | `connection refused` on port 3000 | Check `docker compose ps`. If something else uses port 3000, change the `3000:3000` mapping in `docker-compose.yml`. |

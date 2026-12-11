@@ -42,7 +42,7 @@ use for the [Pyx Community Dashboard](https://community.pyx.io) and the forum.
 One account, one login, everywhere.
 
 1. Visit [**chat.pyx.io**](https://chat.pyx.io)
-2. Click **Sign in with Pyx Community SSO**.
+2. Click **Log in with Pyx Community SSO**.
 3. On the Pyx sign-in screen, enter your **Pyx account** email and password
    (or continue with Google/GitHub if that's how you set up your Pyx account).
 4. You'll be returned to Pyx Chat, signed in. 🎉
@@ -51,7 +51,7 @@ One account, one login, everywhere.
 
 :::info Which button do I click?
 The sign-in screen currently shows a few login options. Please use
-**Sign in with Pyx Community SSO** — that's the one tied to your Pyx account and
+**Log in with Pyx Community SSO** — that's the one tied to your Pyx account and
 the one we're standardizing on across Pyx.
 :::
 

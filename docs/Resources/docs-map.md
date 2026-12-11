@@ -42,6 +42,9 @@ The Knowledge Base links to the specification and the tool docs rather than repe
 | [Pyx Dashboard](../Community/pyx-dashboard.md) | Community members | Your personal home page across the blog, forum, chat and news |
 | [Pyx Forum](../Community/forum-discourse.md) | Community members | Using the forum for long-form discussion |
 | [Pyx Chat](../Community/pyxchat-zulip.md) | Community members | Using Zulip chat for live conversations |
+| [What is a Digital Facility Record?](../Community/digital-facility-records/digital-facility-record.md) | Everyone | What a DFR is, how it is used and where it fits in UNTP |
+| [Pyx DFR Issuer](../Community/digital-facility-records/pyx-dfr-issuer.md) | Trust architects and organisations trying UNTP | What the free issuer does, its limits and the standards it uses |
+| [Issue a Digital Facility Record](../Community/digital-facility-records/issue-your-first-dfr.md) | Community members | Filling in the form, then sharing and checking your record |
 
 ### Developers
 

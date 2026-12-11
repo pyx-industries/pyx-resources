@@ -42,6 +42,8 @@ You're in charge of it from then on, and the Dashboard starts finding news about
 
 ![The three visibility choices when you start an initiative](img/261211spaces02.png)
 
+Anyone can read the forum posts of a Public or Pyx Community initiative, even without signing in. Only its members and Pyx staff can read a private initiative's posts.
+
 A private initiative doesn't show up in search, and the only way in is an invite from the chair, sent to the person's email address.
 
 The chair can change this later in **Initiative settings**. Going private doesn't undo what people have already read, so start private if you're unsure.
